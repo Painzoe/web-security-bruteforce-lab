@@ -14,7 +14,7 @@ test_wordlist = [{"username": "testuser", "password": "password"},
 
 s = requests.Session()
 
-for data in test_wordlist:
+for i, data in enumerate(test_wordlist):
     try:
 
         r = s.post(url, data=data, allow_redirects=True, timeout=5)
@@ -25,10 +25,13 @@ for data in test_wordlist:
         break
 
     if "Hoşgeldin" in r.text or "logout" in r.text:
+        print(f"{i+1}. attempt : {data}")
         username = data["username"]
         password = data["password"]
-    print("Successful login!", username, password)
-    break
+        print("Successful login!", username, password)
+        print(s.cookies.get_dict())      #cookies : recieved
+        print(r.headers)                 #header cookies : sent
+        break
 
 time.sleep(2)
 

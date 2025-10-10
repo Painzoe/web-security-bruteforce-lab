@@ -1,0 +1,16 @@
+To start the server:
+
+cd ~/local_auth_lab
+source venv/bin/activate
+python3 app.py
+
+
+To start attacker python program:
+
+cd ~/local_auth_lab
+source venv/bin/activate
+python3 -u attacker.py 2>&1 | tee run_attacker.txt
+
+ *** tee run_attacker.txt -> it saves the output both on the screen and in the run_attacker.txt file.
+
+ *** -u ensures that printouts appear instantly.

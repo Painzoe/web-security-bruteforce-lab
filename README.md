@@ -19,17 +19,17 @@ A comprehensive educational lab demonstrating HTTP brute force attacks and sessi
 The Flask server code in this project was initially generated with AI assistance and then modified for educational purposes. The main learning value comes from understanding and experimenting with the security concepts demonstrated.
 
 ## The Server Code
-# 1. Çalışma klasörü ve virtualenv oluştur / aktifleştir
+1. Çalışma klasörü ve virtualenv oluştur / aktifleştir
 mkdir -p ~/local_auth_lab
 cd ~/local_auth_lab
 python3 -m venv venv
 source venv/bin/activate
 
-# 2. Gerekli paketleri yükle
+2. Gerekli paketleri yükle
 pip install --upgrade pip
 pip install flask requests
 
-# 3. app.py dosyasını oluştur (tam içerik aşağıdakiyle birebir aynı)
+3. app.py dosyasını oluştur (tam içerik aşağıdakiyle birebir aynı)
 cat > app.py <<'PY'
 from flask import Flask, request, render_template_string, session, redirect, url_for
 from datetime import datetime, timedelta
@@ -37,10 +37,10 @@ from datetime import datetime, timedelta
 app = Flask(__name__)
 app.secret_key = "gizli-dev-key"  # sadece yerel test için
 
-# Basit "veritabanı"
+Basit "veritabanı"
 USERS = {"testuser": "s3cureP@ssw0rd"}
 
-# Basit rate-limit / lockout mekanizması (uygulama yeniden başlatılınca sıfırlanır)
+Basit rate-limit / lockout mekanizması (uygulama yeniden başlatılınca sıfırlanır)
 attempts = {}  # key -> {"count": int, "blocked_until": datetime or None}
 LOCK_AFTER = 5
 LOCK_TIME = timedelta(minutes=5)
@@ -108,7 +108,7 @@ if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
 PY
 
-# 4. attacker.py dosyasını oluştur (tam içerik aşağı)
+4. attacker.py dosyasını oluştur (tam içerik aşağı)
 cat > attacker.py <<'PY'
 import requests
 import time
@@ -133,10 +133,10 @@ for pw in wordlist:
     time.sleep(1.5)
 PY
 
-# 5. Dosyaların oluştuğunu doğrula
+5. Dosyaların oluştuğunu doğrula
 ls -la
 
-# 6. Server'ı çalıştır (ayrı terminal açmak daha rahat)
+6. Server'ı çalıştır (ayrı terminal açmak daha rahat)
 # Eğer aynı terminalde kalmak istersen bu satırı çalıştır. Aksi halde yeni terminalde yap.
 python3 app.py 
 

@@ -1,0 +1,13 @@
+
+
+Login tipi	Gönderim yöntemi:
+
+
+API Basic Auth	GET veya POST :
+- Header ile auth gönderildiği sürece fark etmez.
+- Burada “login sayfası” yoktur. Sen doğrudan veri endpoint’ine (/profile, /orders) istek atarsın ve isteğe kimlik bilgilerini header içinde eklersin.
+
+
+Form tabanlı login	POST :
+- Form verisi body’de, CSRF/session ile çalışır; GET genelde işe yaramaz.
+- Burada bir giriş (login) sayfası vardır: /login.
